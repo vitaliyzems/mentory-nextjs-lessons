@@ -1,0 +1,20 @@
+.about {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 16px;
+}
+
+.about h1 {
+  margin: 0 0 20px;
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.about p {
+  color: #778197;
+  font-size: 16px;
+  line-height: 1.8;
+}

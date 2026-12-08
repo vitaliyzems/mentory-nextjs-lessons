@@ -1,0 +1,49 @@
+.wrapper {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 7%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #263b75;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  background: #f1f3f8;
+  border-radius: 12px;
+}
+
+.nav a {
+  padding: 10px 20px;
+  border-radius: 9px;
+  color: #68738a;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  background: #ffffff;
+  color: #315efb;
+}
+
+
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}

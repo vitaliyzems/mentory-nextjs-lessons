@@ -1,0 +1,36 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid li {
+  padding: 24px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.grid li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(30, 45, 80, 0.07);
+}
+
+.grid h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.grid p {
+  margin: 8px 0;
+  color: #778197;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

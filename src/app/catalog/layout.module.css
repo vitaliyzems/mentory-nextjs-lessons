@@ -1,0 +1,11 @@
+.section {
+  width: 100%;
+}
+
+.section h1 {
+  margin: 0 0 32px;
+  color: #20283a;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
