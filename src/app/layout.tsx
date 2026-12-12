@@ -1,6 +1,15 @@
 import Link from 'next/link';
 import styles from './layout.module.css';
 import './globals.css';
+import { type Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Каталог курсов',
+    template: '%s | Каталог курсов',
+  },
+  description: 'Образовательные курсы по современным технологиям.',
+};
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
