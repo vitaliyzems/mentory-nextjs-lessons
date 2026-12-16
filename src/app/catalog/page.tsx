@@ -1,7 +1,6 @@
-import styles from './page.module.css';
 import courses from './data/courses.json';
-import Link from 'next/link';
 import { CategoryFilter } from './CategoryFilter';
+import { CourseList } from './CourseList';
 
 interface Props {
   searchParams: Promise<{
@@ -30,19 +29,7 @@ export default async function CatalogPage({ searchParams }: Props) {
     <div>
       <p>Здесь показан список доступных курсов.</p>
       <CategoryFilter categories={categoriesList} />
-      <ul className={styles.grid}>
-        {filteredCourses.map((course) => (
-          <Link
-            key={course.id}
-            href={`/catalog/${course.id}`}
-            className={styles.course}
-          >
-            <h2>{course.title}</h2>
-            <p>Категория: {course.category}</p>
-            <p>Места: {course.seats}</p>
-          </Link>
-        ))}
-      </ul>
+      <CourseList courses={filteredCourses} />
     </div>
   );
 }
