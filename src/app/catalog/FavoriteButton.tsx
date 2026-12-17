@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import styles from './page.module.css';
 
 interface Props {
   id: string;
@@ -10,15 +11,15 @@ interface Props {
 export function FavoriteButton({ id, title }: Props) {
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const favoriteToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-
+  const favoriteToggle = () => {
     setIsFavorite((prev) => !prev);
   };
 
   return (
     <>
-      <button onClick={favoriteToggle}>{isFavorite ? '★' : '☆'}</button>{' '}
+      <button className={styles.favoriteButton} onClick={favoriteToggle}>
+        {isFavorite ? '★ Из избранного' : '☆ В избранное'}
+      </button>{' '}
       <span>
         {id} {title}
       </span>

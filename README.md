@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Урок 05. Server и Client Components
 
-## Getting Started
+## О проекте
 
-First, run the development server:
+Учебный проект на Next.js, демонстрирующий взаимодействие Server Components и Client Components, передачу данных между ними и организацию клиентской интерактивности.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Архитектура компонентов
+
+```text
+RootLayout (Server)
+└── CatalogLayout (Server)
+    └── CatalogPage (Server)
+        ├── CategoryFilter (Client)
+        └── CourseList (Server)
+            └── CourseCard (Server)
+                ├── Link
+                └── FavoriteButton (Client)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Разделение Server и Client Components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Server Components** используются для получения и обработки данных, формирования структуры страниц и отображения содержимого. В проекте к ним относятся RootLayout, CatalogLayout, CatalogPage, CourseList и CourseCard.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Client Components** используются там, где необходима интерактивность браузера: обработчики событий и управление состоянием с помощью React Hooks. В проекте это CategoryFilter и FavoriteButton.
 
-## Learn More
+Директива `'use client'` размещена непосредственно в компонентах, которым необходима клиентская функциональность. Родительские компоненты остаются серверными, что позволяет минимизировать клиентскую часть приложения.
 
-To learn more about Next.js, take a look at the following resources:
+### Передача данных
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Через границу Server/Client передаются сериализуемые свойства `id` и `title`. Обычные серверные функции через props не передаются. Обработчики событий и состояние избранного реализованы непосредственно внутри FavoriteButton.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Проверка Production
 
-## Deploy on Vercel
+Сборка проекта:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Запуск production-версии:
+
+```bash
+npm run start -- --hostname 127.0.0.1
+```
+
+Проверяемые сценарии:
+
+- Прямое открытие страницы `/catalog`.
+- Переход в каталог через компонент Link.
+- Переключение избранного с помощью мыши.
+- Переключение избранного с помощью клавиатуры.
+
+### Демонстрация
+
+[Посмотреть скринкаст проверки](./docs/lesson-05-demo.mov)

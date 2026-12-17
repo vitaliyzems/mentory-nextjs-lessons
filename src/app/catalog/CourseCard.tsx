@@ -9,11 +9,14 @@ interface Props {
 
 export function CourseCard({ course }: Props) {
   return (
-    <Link href={`/catalog/${course.id}`} className={styles.course}>
-      <h2>{course.title}</h2>
-      <p>Категория: {course.category}</p>
-      <p>Места: {course.seats}</p>
+    <li className={styles.course}>
+      <Link href={`/catalog/${course.id}`} className={styles.courseLink}>
+        <h2>{course.title}</h2>
+        <p>Категория: {course.category}</p>
+        <p>Места: {course.seats}</p>
+      </Link>
+
       <FavoriteButton id={course.id} title={course.title} />
-    </Link>
+    </li>
   );
 }
