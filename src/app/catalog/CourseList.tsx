@@ -1,5 +1,5 @@
 import { CourseCard } from './CourseCard';
-import { type ICourse } from './data/types';
+import { type ICourse } from '../../entities/course/model/types';
 import styles from './page.module.css';
 
 interface Props {

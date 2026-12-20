@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { type ICourse } from './data/types';
 import { FavoriteButton } from './FavoriteButton';
 import styles from './page.module.css';
+import { type ICourse } from '@/entities/course/model/types';
 
 interface Props {
   course: ICourse;
