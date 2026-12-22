@@ -2,17 +2,16 @@
 
 import { useTransition } from 'react';
 
-export default function ErrorBoundary({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+type Props = {
+  retry: () => void;
+};
+
+export default function ErrorBoundary({ retry }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const handleRecover = () => {
     startTransition(() => {
-      reset();
+      retry();
     });
   };
 
